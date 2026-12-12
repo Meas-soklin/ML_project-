@@ -16,6 +16,7 @@ st.set_page_config(
 MODEL_REGISTRY = {
     "Decision Tree (Sokeng)": os.path.join("Results", "decision_tree_pipeline.joblib"),
     "K-Nearest Neighbors (Kanika)": os.path.join("Results", "kanika_knn_pipeline.joblib"),
+    "Gaussian Naive Bayes(Anna)": os.path.join("Results", "gaussian_nb_pipeline.joblib"),
 }
 
 
