@@ -10,7 +10,7 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# 1. Model Registry (Uncomment teammates' models once trained)
+# 1. Model Registry
 # ---------------------------------------------------------------------------
 
 MODEL_REGISTRY = {
@@ -18,9 +18,23 @@ MODEL_REGISTRY = {
     "K-Nearest Neighbors (Kanika)": os.path.join("Results", "kanika_knn_pipeline.joblib"),
 }
 
+
 @st.cache_resource
 def load_model(path: str):
     return joblib.load(path)
+
+
+def derive_influencer_tier(followers: int) -> str:
+    if followers < 1000:
+        return "Nano-tier"
+    elif followers < 10000:
+        return "Micro-tier"
+    elif followers < 100000:
+        return "Mid-tier"
+    elif followers < 1000000:
+        return "Macro-tier"
+    return "Mega-tier"
+
 
 # ---------------------------------------------------------------------------
 # 2. Quick-Fill Presets for Easy Testing & Live Demos
@@ -29,7 +43,6 @@ PRESETS = {
     "Viral Creator Post": {
         "follower_count": 250000,
         "platform": "TikTok",
-        "influencer_tier": "Macro-tier",
         "is_verified": True,
         "content_type": "Video",
         "category": "Entertainment",
@@ -43,7 +56,6 @@ PRESETS = {
     "Average Mid-Size Post": {
         "follower_count": 25000,
         "platform": "Instagram",
-        "influencer_tier": "Mid-tier",
         "is_verified": False,
         "content_type": "Carousel",
         "category": "Lifestyle",
@@ -57,7 +69,6 @@ PRESETS = {
     "New Small Account": {
         "follower_count": 450,
         "platform": "Facebook",
-        "influencer_tier": "Nano-tier",
         "is_verified": False,
         "content_type": "Text",
         "category": "Tech",
@@ -73,8 +84,10 @@ PRESETS = {
 if "form_state" not in st.session_state:
     st.session_state.form_state = PRESETS["Average Mid-Size Post"].copy()
 
+
 def apply_preset(preset_name: str):
     st.session_state.form_state = PRESETS[preset_name].copy()
+
 
 # ---------------------------------------------------------------------------
 # 3. Sidebar: Model Selection & Guide
@@ -120,7 +133,6 @@ st.divider()
 state = st.session_state.form_state
 
 PLATFORMS = ["TikTok", "Instagram", "Facebook", "YouTube", "Twitter"]
-TIERS = ["Nano-tier", "Micro-tier", "Mid-tier", "Macro-tier", "Mega-tier"]
 CONTENT_TYPES = ["Video", "Image", "Carousel", "Text", "Reel", "Story"]
 CATEGORIES = ["Travel", "Tech", "Lifestyle", "Food", "Fashion", "Education", "Entertainment"]
 SENTIMENTS = ["Positive", "Neutral", "Negative"]
@@ -148,11 +160,6 @@ with tab_creator:
             index=PLATFORMS.index(state["platform"]),
         )
     with c2:
-        influencer_tier = st.selectbox(
-            "Influencer Tier",
-            TIERS,
-            index=TIERS.index(state["influencer_tier"]),
-        )
         is_verified_bool = st.toggle(
             "Verified Account",
             value=bool(state["is_verified"]),
@@ -233,7 +240,7 @@ if predict_clicked:
             "Hour_of_Day": hour_of_day,
             "Day_of_Week": day_of_week,
             "Category": category,
-            "Influencer_Tier": influencer_tier,
+            "Influencer_Tier": derive_influencer_tier(follower_count),
             "Sentiment": sentiment,
             "Is_Verified": "Yes" if is_verified_bool else "No",
         }])
