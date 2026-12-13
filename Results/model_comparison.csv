@@ -1,0 +1,6 @@
+,Accuracy,Macro F1,Macro Precision,Macro Recall,ROC AUC (ovr),Train Macro F1,Source,Overfit gap (train-test F1),Train time (s),Best parameters
+Decision Tree,0.714,0.7093,0.7086,0.7179,0.8559,0.7037,re-scored here,-0.0056,,max_depth tuned with GridSearchCV (see its notebook)
+Logistic Regression,0.7025,0.6949,,,0.8609,0.6989,from CSV,0.0041,0.2627,"{'clf__C': 0.1, 'clf__class_weight': None}"
+k-NN,0.6992,0.6888,0.6901,0.7053,0.8442,1.0,re-scored here,0.3112,0.011,"{'metric': 'euclidean', 'n_neighbors': 41, 'weights': 'distance'}"
+Gaussian Naive Bayes,0.5587,0.5179,0.5284,0.5728,0.7759,0.5292,re-scored here,0.0113,0.0672,{'model__var_smoothing': (1e-07)}
+Baseline (dummy),0.3521,0.1736,0.1174,0.3333,0.5,0.1693,re-scored here,-0.0043,,

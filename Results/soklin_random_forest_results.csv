@@ -1,0 +1,2 @@
+Model,Best Parameters,Training Accuracy,Test Accuracy,Training F1,Test F1,Test Precision,Test Recall,ROC AUC (ovr),Overfit gap
+Random Forest,"{'model__min_samples_leaf': 5, 'model__max_features': 0.3, 'model__max_depth': 5}",0.7111570247933884,0.7057851239669422,0.7036106120648583,0.6959016571616018,0.6989553410408608,0.7112572356866512,0.8608344830920038,0.007708954903256515
