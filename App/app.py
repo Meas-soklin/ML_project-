@@ -12,7 +12,9 @@ st.write("Enter information about a social media post to predict its engagement 
 models = {
     "Decision Tree": "Results/decision_tree_pipeline.joblib",
     "K-Nearest Neighbors": "Results/kanika_knn_pipeline.joblib",
-    "Gaussian Naive Bayes": "Results/gaussian_nb_pipeline.joblib",
+    "Gaussian Naive Bayes": "Results/gaussian_nb_model.joblib",
+    "Random Forest": "Results/random_forest_pipeline.joblib",
+    "Logistic Regression": "Results/logistic_regression.joblib",
 }
 
 model_name = st.selectbox("Choose a model", list(models.keys()))
