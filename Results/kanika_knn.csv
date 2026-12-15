@@ -1,2 +1,2 @@
 model_name,member,best_params,train_score_macro_f1,cv_score_macro_f1,test_score_macro_f1,test_accuracy,test_macro_precision,test_macro_recall,test_weighted_f1,test_roc_auc_ovr,baseline_macro_f1,training_time_sec,tuning_time_sec
-k-NN (KNeighborsClassifier),kanika,"{'metric': 'euclidean', 'n_neighbors': 41, 'weights': 'distance'}",1.0,0.6798,0.6888,0.6992,0.6901,0.7053,0.6849,0.8442,0.1736,0.025,14.1
+k-NN (KNeighborsClassifier),kanika,"{'metric': 'euclidean', 'n_neighbors': 41, 'weights': 'distance'}",1.0,0.6798,0.6888,0.6992,0.6901,0.7053,0.6849,0.8442,0.1736,0.015,6.3
